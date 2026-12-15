@@ -52,6 +52,154 @@
   updateHeaderShadow();
   window.addEventListener("scroll", updateHeaderShadow, { passive: true });
 
+  function initScrollSpy() {
+    if (!header) return;
+
+    const items = [
+      { id: "about", link: header.querySelector('.site-nav a[href="#about"]') },
+      { id: "directions", link: header.querySelector('.site-nav a[href="#directions"]') },
+      { id: "education", link: header.querySelector('.site-nav a[href="#education"]') },
+      { id: "booking", link: header.querySelector('.site-header__actions a[href="#booking"]') },
+    ]
+      .map((item) => ({ ...item, target: document.getElementById(item.id) }))
+      .filter((item) => item.target && item.link);
+
+    if (!items.length) return;
+
+    let frame = 0;
+    let activeId = "";
+
+    function update() {
+      const headerHeight = header.getBoundingClientRect().height;
+      const readingLine = headerHeight + Math.min(window.innerHeight * 0.25, 220);
+      let active = null;
+
+      items.forEach((item) => {
+        if (item.target.getBoundingClientRect().top <= readingLine) active = item;
+      });
+
+      const nextId = active ? active.id : "";
+      if (nextId === activeId) return;
+      activeId = nextId;
+
+      items.forEach((item) => {
+        if (item === active) item.link.setAttribute("aria-current", "location");
+        else item.link.removeAttribute("aria-current");
+      });
+    }
+
+    function schedule() {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    }
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+    update();
+  }
+
+  async function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_error) {
+        // Ниже — запасной вариант для браузеров без Clipboard API.
+      }
+    }
+
+    const activeElement = document.activeElement;
+    const holder = document.createElement("textarea");
+    holder.value = text;
+    holder.setAttribute("readonly", "");
+    holder.setAttribute("aria-hidden", "true");
+    holder.style.position = "fixed";
+    holder.style.opacity = "0";
+    holder.style.pointerEvents = "none";
+    document.body.appendChild(holder);
+    holder.select();
+
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (_error) {
+      copied = false;
+    }
+
+    holder.remove();
+    if (activeElement instanceof HTMLElement) {
+      activeElement.focus({ preventScroll: true });
+    }
+    return copied;
+  }
+
+  function initCopyButtons() {
+    const buttons = document.querySelectorAll("[data-copy]");
+    if (!buttons.length) return;
+    const status = document.querySelector("[data-copy-status]");
+
+    buttons.forEach((button) => {
+      let hideTimer = 0;
+
+      button.addEventListener("click", async () => {
+        const copied = await copyToClipboard(button.dataset.copy || "");
+        button.classList.toggle("is-copied", copied);
+
+        if (status) {
+          status.textContent = "";
+          window.setTimeout(() => {
+            status.textContent = copied
+              ? button.dataset.copyLabel || "Скопировано"
+              : "Не удалось скопировать";
+          }, 30);
+        }
+
+        window.clearTimeout(hideTimer);
+        if (copied) {
+          hideTimer = window.setTimeout(() => button.classList.remove("is-copied"), 1600);
+        }
+      });
+    });
+  }
+
+  function initBackToTop() {
+    const button = document.querySelector("[data-back-to-top]");
+    if (!button) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+
+    function update() {
+      frame = 0;
+      const shouldShow =
+        document.activeElement === button ||
+        window.scrollY > Math.max(480, window.innerHeight * 0.75);
+      button.hidden = !shouldShow;
+    }
+
+    function schedule() {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    }
+
+    button.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion.matches ? "auto" : "smooth",
+      });
+    });
+    button.addEventListener("focus", schedule);
+    button.addEventListener("blur", schedule);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+  }
+
   function initCarousels() {
     document.querySelectorAll("[data-carousel]").forEach((carousel) => {
       const track = carousel.querySelector("[data-carousel-track]");
@@ -59,6 +207,9 @@
       const previous = carousel.querySelector("[data-carousel-prev]");
       const next = carousel.querySelector("[data-carousel-next]");
       const toggle = carousel.querySelector("[data-carousel-toggle]");
+      const currentLabel = carousel.querySelector("[data-carousel-current]");
+      const totalLabel = carousel.querySelector("[data-carousel-total]");
+      const progress = carousel.querySelector("[data-carousel-progress]");
 
       if (!track || !viewport || !previous || !next || !toggle) return;
 
@@ -118,6 +269,11 @@
       function renderPosition(animate) {
         if (!animate) carousel.classList.add("is-repositioning");
         track.style.transform = `translate3d(${-position * getStep()}px, 0, 0)`;
+
+        const logicalIndex = ((position - count) % count + count) % count;
+        if (currentLabel) currentLabel.textContent = String(logicalIndex + 1).padStart(2, "0");
+        if (totalLabel) totalLabel.textContent = String(count).padStart(2, "0");
+        if (progress) progress.style.width = `${((logicalIndex + 1) / count) * 100}%`;
 
         if (!animate) {
           void track.offsetWidth;
@@ -423,6 +579,9 @@
     reachGoal(target.dataset.goal, target.dataset.goalDetail || undefined);
   });
 
+  initScrollSpy();
+  initBackToTop();
+  initCopyButtons();
   initCarousels();
   initAnalytics();
 })();
