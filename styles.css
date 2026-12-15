@@ -469,6 +469,7 @@ button {
   max-width: 47ch;
   margin-top: clamp(26px, 2.8vw, 36px);
   color: var(--ink-on-ochre);
+  font-family: var(--font-sans);
   font-size: 19px;
   line-height: 1.55;
 }
