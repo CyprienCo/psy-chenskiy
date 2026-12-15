@@ -55,83 +55,252 @@
   function initCarousels() {
     document.querySelectorAll("[data-carousel]").forEach((carousel) => {
       const track = carousel.querySelector("[data-carousel-track]");
+      const viewport = carousel.querySelector("[data-carousel-viewport]");
       const previous = carousel.querySelector("[data-carousel-prev]");
       const next = carousel.querySelector("[data-carousel-next]");
+      const toggle = carousel.querySelector("[data-carousel-toggle]");
 
-      if (!track || !previous || !next) return;
+      if (!track || !viewport || !previous || !next || !toggle) return;
+
+      const originals = Array.from(track.children);
+      const count = originals.length;
+      if (!count) return;
 
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      let frame = 0;
+      let position = count;
+      let animating = false;
+      let settleTimer = 0;
+      let dragging = false;
+      let dragStartX = 0;
+      let dragStartTranslate = 0;
+      let dragTranslate = 0;
+      let hoverPaused = false;
+      let focusPaused = false;
+      let userPaused = reducedMotion.matches;
 
-      function updateControls() {
-        const maxScroll = track.scrollWidth - track.clientWidth;
-        previous.disabled = track.scrollLeft <= 1;
-        next.disabled = maxScroll <= 1 || track.scrollLeft >= maxScroll - 1;
+      function cloneItem(item) {
+        const clone = item.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        clone.inert = true;
+        return clone;
       }
 
-      function scheduleUpdate() {
-        if (frame) return;
-        frame = window.requestAnimationFrame(() => {
-          frame = 0;
-          updateControls();
-        });
+      const before = document.createDocumentFragment();
+      originals.forEach((item) => before.appendChild(cloneItem(item)));
+      const after = document.createDocumentFragment();
+      originals.forEach((item) => after.appendChild(cloneItem(item)));
+      track.insertBefore(before, track.firstChild);
+      track.appendChild(after);
+
+      function getGap() {
+        return Number.parseFloat(getComputedStyle(track).columnGap) || 0;
       }
 
-      function scrollByCard(direction) {
+      function getStep() {
         const firstItem = track.querySelector("li");
-        if (!firstItem) return;
-
-        const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
-        const step = firstItem.getBoundingClientRect().width + gap;
-        const behavior = reducedMotion.matches ? "auto" : "smooth";
-
-        track.scrollBy({ left: step * direction, behavior });
+        return firstItem ? firstItem.getBoundingClientRect().width + getGap() : 0;
       }
 
-      previous.addEventListener("click", () => scrollByCard(-1));
-      next.addEventListener("click", () => scrollByCard(1));
-      track.addEventListener("scroll", scheduleUpdate, { passive: true });
-      track.addEventListener("keydown", (event) => {
-        if (event.key === "ArrowRight") {
-          event.preventDefault();
-          scrollByCard(1);
+      function getVisibleCount() {
+        const firstItem = track.querySelector("li");
+        if (!firstItem) return 1;
+
+        const step = getStep();
+        if (step <= 0) return 1;
+
+        return Math.max(1, Math.round((viewport.clientWidth + getGap()) / step));
+      }
+
+      function getMaxPosition() {
+        return track.children.length - getVisibleCount();
+      }
+
+      function renderPosition(animate) {
+        if (!animate) carousel.classList.add("is-repositioning");
+        track.style.transform = `translate3d(${-position * getStep()}px, 0, 0)`;
+
+        if (!animate) {
+          void track.offsetWidth;
+          carousel.classList.remove("is-repositioning");
         }
+      }
+
+      function readTranslate() {
+        const value = getComputedStyle(track).transform;
+        if (!value || value === "none") return 0;
+        return new DOMMatrixReadOnly(value).m41;
+      }
+
+      function normalizePosition() {
+        let normalized = position;
+        while (normalized < count) normalized += count;
+        while (normalized >= count * 2) normalized -= count;
+
+        if (normalized !== position) {
+          position = normalized;
+          renderPosition(false);
+        }
+      }
+
+      function finishMove() {
+        if (!animating) return;
+        window.clearTimeout(settleTimer);
+        animating = false;
+        normalizePosition();
+      }
+
+      function animateToPosition(target) {
+        position = target;
+
+        if (reducedMotion.matches) {
+          animating = false;
+          renderPosition(false);
+          normalizePosition();
+          return;
+        }
+
+        animating = true;
+        renderPosition(true);
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(finishMove, 800);
+      }
+
+      function moveBy(direction) {
+        if (dragging || animating) return;
+
+        const target = position + direction;
+        if (target < 0 || target > getMaxPosition()) return;
+        animateToPosition(target);
+      }
+
+      function updateAutoplayButton() {
+        carousel.classList.toggle("is-autoplay-paused", userPaused);
+        toggle.setAttribute(
+          "aria-label",
+          userPaused ? "Запустить автопрокрутку" : "Остановить автопрокрутку"
+        );
+      }
+
+      function onPointerDown(event) {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+
+        window.clearTimeout(settleTimer);
+        animating = false;
+        dragging = true;
+        dragStartX = event.clientX;
+        dragStartTranslate = readTranslate();
+        dragTranslate = dragStartTranslate;
+        carousel.classList.add("is-dragging");
+        track.style.transform = `translate3d(${dragTranslate}px, 0, 0)`;
+        viewport.setPointerCapture?.(event.pointerId);
+      }
+
+      function onPointerMove(event) {
+        if (!dragging) return;
+
+        const step = getStep();
+        const min = -getMaxPosition() * step;
+        const max = 0;
+        dragTranslate = Math.max(
+          min,
+          Math.min(max, dragStartTranslate + (event.clientX - dragStartX))
+        );
+        track.style.transform = `translate3d(${dragTranslate}px, 0, 0)`;
+      }
+
+      function endDrag() {
+        if (!dragging) return;
+
+        dragging = false;
+        carousel.classList.remove("is-dragging");
+
+        const step = getStep();
+        if (!step) return;
+
+        const target = Math.max(
+          0,
+          Math.min(getMaxPosition(), Math.round(-dragTranslate / step))
+        );
+        const targetTranslate = -target * step;
+
+        if (Math.abs(targetTranslate - dragTranslate) < 1) {
+          animating = false;
+          position = target;
+          renderPosition(false);
+          normalizePosition();
+          return;
+        }
+
+        animateToPosition(target);
+      }
+
+      previous.addEventListener("click", () => moveBy(-1));
+      next.addEventListener("click", () => moveBy(1));
+      toggle.addEventListener("click", () => {
+        userPaused = !userPaused;
+        if (!userPaused) focusPaused = false;
+        updateAutoplayButton();
+      });
+
+      track.addEventListener("transitionend", (event) => {
+        if (event.target !== track || event.propertyName !== "transform") return;
+        finishMove();
+      });
+
+      viewport.addEventListener("pointerdown", onPointerDown);
+      viewport.addEventListener("pointermove", onPointerMove);
+      viewport.addEventListener("pointerup", endDrag);
+      viewport.addEventListener("pointercancel", endDrag);
+
+      carousel.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") hoverPaused = true;
+      });
+      carousel.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse") hoverPaused = false;
+      });
+      carousel.addEventListener("focusin", (event) => {
+        focusPaused = event.target.matches(":focus-visible");
+      });
+      carousel.addEventListener("focusout", (event) => {
+        if (!carousel.contains(event.relatedTarget)) focusPaused = false;
+      });
+      carousel.addEventListener("keydown", (event) => {
         if (event.key === "ArrowLeft") {
           event.preventDefault();
-          scrollByCard(-1);
+          moveBy(-1);
+        }
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          moveBy(1);
         }
       });
 
-      track.addEventListener(
-        "wheel",
-        (event) => {
-          if (event.ctrlKey) return;
-          if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-
-          const maxScroll = track.scrollWidth - track.clientWidth;
-          if (maxScroll <= 1) return;
-
-          const multiplier =
-            event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? track.clientWidth : 1;
-          const delta = event.deltaY * multiplier;
-          if (!delta) return;
-
-          const canMove = delta > 0 ? track.scrollLeft < maxScroll - 1 : track.scrollLeft > 1;
-          if (!canMove) return;
-
-          event.preventDefault();
-          track.scrollBy({ left: delta, behavior: "auto" });
-        },
-        { passive: false }
-      );
+      reducedMotion.addEventListener("change", (event) => {
+        if (event.matches) {
+          userPaused = true;
+          updateAutoplayButton();
+        }
+      });
 
       if ("ResizeObserver" in window) {
-        new ResizeObserver(scheduleUpdate).observe(track);
-      } else {
-        window.addEventListener("resize", scheduleUpdate);
+        new ResizeObserver(() => {
+          if (dragging) return;
+          window.clearTimeout(settleTimer);
+          animating = false;
+          normalizePosition();
+          renderPosition(false);
+        }).observe(viewport);
       }
 
-      updateControls();
+      updateAutoplayButton();
+      renderPosition(false);
+
+      window.setInterval(() => {
+        if (userPaused || hoverPaused || focusPaused || dragging || animating || document.hidden) {
+          return;
+        }
+        moveBy(1);
+      }, 4200);
     });
   }
 

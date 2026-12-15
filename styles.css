@@ -7,25 +7,15 @@
   src: url("assets/fonts/medeo-sans-variable.woff2") format("woff2");
 }
 
-/* Soyuz Grotesk — акцентная гарнитура для имени */
-@font-face {
-  font-family: "Soyuz Grotesk";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("assets/fonts/soyuz-grotesk-bold.woff") format("woff");
-}
-
 :root {
   --font-sans: "Medeo Sans", "Segoe UI", Arial, sans-serif;
-  --font-display: "Soyuz Grotesk", "Medeo Sans", "Segoe UI", Arial, sans-serif;
 
   --milk-50: #fefbf4;
   --milk-100: #faf5eb;
   --milk-200: #f3e9da;
 
-  --ochre-200: #e5c899;
-  --ochre-300: #d3a76a;
+  --ochre-200: #e7c99d;
+  --ochre-300: #ddb77f;
   --ochre-navbar: #c7985a;
   --ochre-500: #a46a31;
   --ochre-600: #865426;
@@ -69,7 +59,7 @@ body {
   background: var(--milk-100);
   color: var(--ink-900);
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.6;
   font-weight: 400;
   font-optical-sizing: auto;
@@ -177,7 +167,7 @@ button {
   border-radius: 999px;
   background: var(--milk-50);
   color: var(--ink-900);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-160%);
@@ -199,7 +189,7 @@ button {
   border-radius: 999px;
   background: transparent;
   color: var(--ink-900);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0;
@@ -224,13 +214,13 @@ button {
 .btn--compact {
   min-height: 44px;
   padding: 12px 18px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .btn--large {
   min-height: 58px;
   padding: 18px 28px;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .btn--primary {
@@ -263,7 +253,7 @@ button {
 
 .text-link {
   color: var(--ink-900);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
@@ -329,19 +319,18 @@ button {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1.05;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .brand__name small {
   color: var(--ink-on-ochre);
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.1;
   letter-spacing: 0.03em;
 }
 
@@ -355,7 +344,7 @@ button {
 .site-nav a {
   padding: 8px 0;
   color: var(--ink-900);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1;
   text-decoration-line: underline;
@@ -386,7 +375,7 @@ button {
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   color: var(--ink-900);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1;
 }
@@ -440,11 +429,10 @@ button {
 }
 
 .hero__title {
-  font-family: var(--font-display);
-  font-size: clamp(3.4rem, 7.2vw, 6rem);
+  font-size: clamp(3.5rem, 7.4vw, 6.25rem);
   font-weight: 700;
-  line-height: 0.84;
-  letter-spacing: -0.015em;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -455,7 +443,7 @@ button {
 .hero__role {
   margin-top: 24px;
   color: var(--ink-on-ochre);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: 0.005em;
@@ -464,7 +452,7 @@ button {
 .hero__lead {
   max-width: 19ch;
   margin-top: 38px;
-  font-size: clamp(1.45rem, 2.25vw, 1.95rem);
+  font-size: clamp(1.55rem, 2.35vw, 2.05rem);
   font-weight: 500;
   line-height: 1.24;
   letter-spacing: -0.018em;
@@ -475,7 +463,7 @@ button {
   max-width: 47ch;
   margin-top: 18px;
   color: var(--ink-on-ochre);
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.55;
 }
 
@@ -490,7 +478,7 @@ button {
 .hero__meta {
   margin-top: 22px;
   color: var(--ink-on-ochre);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.4;
 }
@@ -529,7 +517,7 @@ button {
 
 .portrait-placeholder__caption {
   color: var(--ink-600);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.3;
   text-align: center;
@@ -597,7 +585,7 @@ button {
   max-width: 46ch;
   padding-bottom: 5px;
   color: var(--ink-600);
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.5;
 }
 
@@ -615,7 +603,7 @@ button {
 
 .about__body p {
   max-width: 68ch;
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.65;
 }
 
@@ -623,21 +611,8 @@ button {
   margin-top: 1.15em;
 }
 
-.about__body p:first-child {
-  font-size: 20px;
-  line-height: 1.55;
-}
-
-.principles {
-  margin-top: clamp(48px, 6vw, 80px);
-}
-
-.principles__title {
-  margin-bottom: 24px;
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+.principles-section .principles__list {
+  margin-top: clamp(28px, 4vw, 44px);
 }
 
 .principles__list {
@@ -655,7 +630,7 @@ button {
 }
 
 .principles__list strong {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -664,23 +639,43 @@ button {
 .principles__list span {
   max-width: 30ch;
   color: var(--ink-600);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.45;
 }
 
 /* Направления */
+.directions__title {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
 .directions-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(32px, 6vw, 96px);
+  gap: 12px;
 }
 
 .directions-list li {
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
-  font-size: 18px;
-  font-weight: 450;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 70px;
+  padding: 17px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--milk-50);
+  font-size: 19px;
+  font-weight: 500;
   line-height: 1.35;
+}
+
+.directions-list li::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 0.6em;
+  border-radius: 50%;
+  background: var(--terracotta-600);
 }
 
 /* Образование */
@@ -699,7 +694,7 @@ button {
 .education-item__years {
   margin-bottom: 14px;
   color: var(--terracotta-600);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.01em;
@@ -717,7 +712,7 @@ button {
 
 .education-item p:last-child {
   color: var(--ink-600);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.5;
 }
 
@@ -781,41 +776,60 @@ button {
   transform: rotate(180deg);
 }
 
+.carousel-button--toggle .icon--play {
+  display: none;
+}
+
+.documents-carousel.is-autoplay-paused .carousel-button--toggle .icon--pause {
+  display: none;
+}
+
+.documents-carousel.is-autoplay-paused .carousel-button--toggle .icon--play {
+  display: block;
+}
+
+.documents-carousel__viewport {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.documents-carousel.is-dragging .documents-carousel__viewport {
+  cursor: grabbing;
+}
+
 .documents-track {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 48px) / 4);
+  display: flex;
   gap: 16px;
-  overflow-x: auto;
-  padding-bottom: 8px;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ochre-500) var(--milk-200);
+  transition: transform 600ms var(--ease-out);
+  will-change: transform;
 }
 
 .documents-track > li {
+  flex: 0 0 calc((100% - 48px) / 4);
   min-width: 0;
-  scroll-snap-align: start;
 }
 
-.documents-track::-webkit-scrollbar {
-  height: 6px;
-}
-
-.documents-track::-webkit-scrollbar-track {
-  background: var(--milk-200);
-  border-radius: 999px;
-}
-
-.documents-track::-webkit-scrollbar-thumb {
-  background: var(--ochre-500);
-  border: 0;
-  border-radius: 999px;
+.documents-carousel.is-dragging .documents-track,
+.documents-carousel.is-repositioning .documents-track {
+  transition: none;
 }
 
 .no-js .documents-carousel__controls {
   display: none;
+}
+
+.no-js .documents-carousel__viewport {
+  overflow: visible;
+  cursor: default;
+}
+
+.no-js .documents-track {
+  flex-wrap: wrap;
+  transform: none !important;
+  transition: none;
 }
 
 .document-placeholder {
@@ -837,14 +851,14 @@ button {
   border-radius: 4px;
   background: var(--milk-50);
   color: var(--ochre-600);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.3;
   text-align: center;
 }
 
 .document-placeholder figcaption {
   color: var(--ink-700);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -868,7 +882,7 @@ button {
 .publications__col h4 {
   margin-bottom: 16px;
   color: var(--ink-700);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -879,7 +893,7 @@ button {
 }
 
 .publications__list p {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
 }
@@ -888,7 +902,7 @@ button {
   display: block;
   margin-top: 5px;
   color: var(--ink-600);
-  font-size: 13.5px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -956,7 +970,7 @@ button {
   align-items: baseline;
   gap: 8px;
   color: var(--ink-900);
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 500;
   line-height: 1.3;
 }
@@ -972,7 +986,7 @@ button {
 .price-value {
   flex: none;
   color: var(--terracotta-600);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -981,7 +995,7 @@ button {
 
 .price-note {
   color: var(--ink-600);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.45;
 }
 
@@ -993,7 +1007,7 @@ button {
 .booking__note {
   margin-top: 22px;
   color: var(--ink-600);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.45;
 }
 
@@ -1022,14 +1036,14 @@ button {
   max-width: 36ch;
   margin: 22px 0 26px;
   color: rgba(250, 245, 235, 0.72);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
 .site-footer__title {
   margin: 3px 0 16px;
   color: var(--ochre-200);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -1037,9 +1051,9 @@ button {
 .site-footer__list {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 12px;
   color: rgba(250, 245, 235, 0.84);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.45;
 }
 
@@ -1066,7 +1080,7 @@ button {
   padding-top: 22px;
   border-top: 1px solid rgba(250, 245, 235, 0.18);
   color: rgba(250, 245, 235, 0.67);
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.5;
 }
 
@@ -1099,7 +1113,7 @@ button {
 
 .cookie-banner__title {
   margin-bottom: 6px;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -1107,7 +1121,7 @@ button {
 .cookie-banner p {
   max-width: 68ch;
   color: var(--ink-600);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -1174,10 +1188,6 @@ button {
     display: inline-flex;
   }
 
-  .brand__name small {
-    display: none;
-  }
-
   .hero__grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
@@ -1209,8 +1219,11 @@ button {
     font-size: 22px;
   }
 
+  .documents-track > li {
+    flex-basis: calc((100% - 28px) / 3);
+  }
+
   .documents-track {
-    grid-auto-columns: calc((100% - 28px) / 3);
     gap: 14px;
   }
 
@@ -1236,7 +1249,7 @@ button {
 
 @media (max-width: 680px) {
   body {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .site-header__inner {
@@ -1249,7 +1262,11 @@ button {
   }
 
   .brand__name {
-    font-size: 15px;
+    font-size: 17px;
+  }
+
+  .brand__name small {
+    font-size: 12px;
   }
 
   .nav-toggle__label {
@@ -1262,16 +1279,16 @@ button {
   }
 
   .hero__title {
-    font-size: clamp(3.3rem, 16vw, 4.8rem);
+    font-size: clamp(3.5rem, 16.5vw, 5rem);
   }
 
   .hero__lead {
     margin-top: 28px;
-    font-size: clamp(1.35rem, 6.4vw, 1.65rem);
+    font-size: clamp(1.45rem, 6.6vw, 1.75rem);
   }
 
   .hero__text {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .hero__actions {
@@ -1285,7 +1302,7 @@ button {
 
   .text-link {
     align-self: flex-start;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .section {
@@ -1297,15 +1314,7 @@ button {
   }
 
   .about__body p {
-    font-size: 17px;
-  }
-
-  .about__body p:first-child {
     font-size: 18px;
-  }
-
-  .principles {
-    margin-top: 42px;
   }
 
   .principles__list {
@@ -1321,31 +1330,38 @@ button {
     max-width: 48ch;
   }
 
+  .principles-section .principles__list {
+    margin-top: 28px;
+  }
+
   .directions-list {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .directions-list li {
-    padding: 14px 0;
-    font-size: 17px;
+    padding: 16px 18px;
+    font-size: 18px;
+  }
+
+  .documents-track > li {
+    flex-basis: calc((100% - 12px) / 2);
   }
 
   .documents-track {
-    grid-auto-columns: calc((100% - 12px) / 2);
     gap: 12px;
   }
 
   .document-placeholder__frame {
     padding: 10px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .publications__list p {
-    font-size: 14.5px;
+    font-size: 16px;
   }
 
   .publications__list span {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .booking-card {
@@ -1353,15 +1369,15 @@ button {
   }
 
   .price-name {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .price-value {
-    font-size: 19px;
+    font-size: 21px;
   }
 
   .booking__note {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .site-footer__grid {
@@ -1375,7 +1391,7 @@ button {
 
   .site-footer__bottom {
     display: block;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .site-footer__bottom p + p {
@@ -1398,7 +1414,7 @@ button {
   }
 }
 
-@media (max-width: 350px) {
+@media (max-width: 389px) {
   .site-header .brand__name {
     display: none;
   }

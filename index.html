@@ -28,7 +28,6 @@
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/medeo-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/soyuz-grotesk-bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.remove('no-js');</script>
@@ -185,32 +184,32 @@
           </div>
         </div>
 
-        <div class="principles">
-          <h3 class="principles__title">Что важно в работе</h3>
-          <ul class="principles__list">
-            <li>
-              <strong>Доказательность</strong>
-              <span>Только научно обоснованные методы лечения.</span>
-            </li>
-            <li>
-              <strong>Онлайн-связь</strong>
-              <span>Всегда на связи с клиентами в переписке.</span>
-            </li>
-            <li>
-              <strong>Без переплат</strong>
-              <span>Не назначаем лишних исследований и консультаций.</span>
-            </li>
-          </ul>
-        </div>
+      </div>
+    </section>
+
+    <section class="section principles-section" aria-labelledby="principles-title">
+      <div class="container">
+        <h2 class="section-title" id="principles-title">Что важно в работе</h2>
+        <ul class="principles__list">
+          <li>
+            <strong>Доказательность</strong>
+            <span>Только научно обоснованные методы лечения.</span>
+          </li>
+          <li>
+            <strong>Онлайн-связь</strong>
+            <span>Всегда на связи с клиентами в переписке.</span>
+          </li>
+          <li>
+            <strong>Без переплат</strong>
+            <span>Не назначаем лишних исследований и консультаций.</span>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section class="section directions" id="directions" aria-labelledby="directions-title">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title" id="directions-title">Направления работы</h2>
-          <p class="section-head__text">Работаю с широким спектром состояний, включая сложные и резистентные случаи.</p>
-        </div>
+        <h2 class="section-title directions__title" id="directions-title">Направления работы</h2>
 
         <ul class="directions-list">
           <li>Обсессивно-компульсивные расстройства (ОКР)</li>
@@ -227,7 +226,7 @@
 
     <section class="section education" id="education" aria-labelledby="education-title">
       <div class="container">
-        <h2 class="section-title" id="education-title">Образование и регалии</h2>
+        <h2 class="section-title" id="education-title">Образование</h2>
 
         <div class="education-grid">
           <article class="education-item">
@@ -249,13 +248,21 @@
           </article>
         </div>
 
-        <div class="documents-carousel" data-carousel role="group" aria-labelledby="documents-title">
+        <div class="documents-carousel" data-carousel role="group" aria-roledescription="карусель" aria-labelledby="documents-title">
           <div class="documents-carousel__head">
             <h3 class="subsection-title documents-carousel__title" id="documents-title">Документы</h3>
-            <div class="documents-carousel__controls" role="group" aria-label="Прокрутка документов">
-              <button class="carousel-button carousel-button--prev" type="button" data-carousel-prev aria-label="Предыдущие документы" aria-controls="documents-track" disabled>
+            <div class="documents-carousel__controls" role="group" aria-label="Управление каруселью документов">
+              <button class="carousel-button carousel-button--prev" type="button" data-carousel-prev aria-label="Предыдущие документы" aria-controls="documents-track">
                 <svg class="icon icon--chevron" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="carousel-button carousel-button--toggle" type="button" data-carousel-toggle aria-label="Остановить автопрокрутку" aria-controls="documents-track">
+                <svg class="icon icon--pause" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M7 5.5v9M13 5.5v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+                <svg class="icon icon--play" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M7 5.5 14 10l-7 4.5v-9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
                 </svg>
               </button>
               <button class="carousel-button" type="button" data-carousel-next aria-label="Следующие документы" aria-controls="documents-track">
@@ -265,7 +272,8 @@
               </button>
             </div>
           </div>
-          <ul class="documents-track" id="documents-track" data-carousel-track tabindex="0" aria-describedby="documents-hint">
+          <div class="documents-carousel__viewport" data-carousel-viewport>
+            <ul class="documents-track" id="documents-track" data-carousel-track>
           <li>
             <figure class="document-placeholder">
               <div class="document-placeholder__frame" aria-hidden="true">
@@ -338,9 +346,9 @@
               <figcaption>Диплом призёра IV Бехтеревской олимпиады</figcaption>
             </figure>
           </li>
-          </ul>
+            </ul>
+          </div>
         </div>
-        <p class="visually-hidden" id="documents-hint">Документы можно прокручивать горизонтально, кнопками или клавишами со стрелками.</p>
 
         <div class="publications">
           <h3 class="subsection-title">Доклады и публикации</h3>
