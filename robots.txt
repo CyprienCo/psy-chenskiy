@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prosvet.clinic/chensky/sitemap.xml
+Sitemap: https://psy-chenskiy.ru/sitemap.xml
