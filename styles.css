@@ -623,8 +623,27 @@ button {
   line-height: 1.65;
 }
 
-.profile__body p + p {
+.profile__body {
+  font-family: var(--font-sans);
+}
+
+.profile__body-list {
   margin-top: 1.15em;
+  padding-left: 1.15em;
+  list-style: disc;
+}
+
+.profile__body-list li {
+  font-size: 20px;
+  line-height: 1.65;
+}
+
+.profile__body-list li + li {
+  margin-top: 1.15em;
+}
+
+.profile__body-list li::marker {
+  color: var(--ink-700);
 }
 
 .profile__principles {
@@ -1309,19 +1328,7 @@ h4 {
 }
 
 .profile__principles {
-  color: var(--ink-700);
-  font-style: italic;
-}
-
-.profile__principles .profile__subtitle {
-  color: var(--ink-700);
-  font-weight: 500;
-}
-
-.principles__list strong {
-  color: var(--ink-700);
-  font-style: italic;
-  font-weight: 500;
+  font-family: var(--font-sans);
 }
 
 .principles__list span {
@@ -1628,6 +1635,10 @@ h4 {
   }
 
   .profile__body p {
+    font-size: 19px;
+  }
+
+  .profile__body-list li {
     font-size: 19px;
   }
 
