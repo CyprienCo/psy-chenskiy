@@ -222,7 +222,10 @@
       let animating = false;
       let settleTimer = 0;
       let dragging = false;
+      let pointerActive = false;
+      let suppressClick = false;
       let dragStartX = 0;
+      let dragStartY = 0;
       let dragStartTranslate = 0;
       let dragTranslate = 0;
       let hoverPaused = false;
@@ -340,19 +343,30 @@
       function onPointerDown(event) {
         if (event.pointerType === "mouse" && event.button !== 0) return;
 
-        window.clearTimeout(settleTimer);
-        animating = false;
-        dragging = true;
+        pointerActive = true;
+        suppressClick = false;
         dragStartX = event.clientX;
+        dragStartY = event.clientY;
         dragStartTranslate = readTranslate();
         dragTranslate = dragStartTranslate;
-        carousel.classList.add("is-dragging");
-        track.style.transform = `translate3d(${dragTranslate}px, 0, 0)`;
-        viewport.setPointerCapture?.(event.pointerId);
       }
 
       function onPointerMove(event) {
-        if (!dragging) return;
+        if (!pointerActive) return;
+
+        if (!dragging) {
+          const deltaX = event.clientX - dragStartX;
+          const deltaY = event.clientY - dragStartY;
+
+          if (Math.abs(deltaX) < 8 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+
+          window.clearTimeout(settleTimer);
+          animating = false;
+          dragging = true;
+          suppressClick = true;
+          carousel.classList.add("is-dragging");
+          viewport.setPointerCapture?.(event.pointerId);
+        }
 
         const step = getStep();
         const min = -getMaxPosition() * step;
@@ -365,6 +379,9 @@
       }
 
       function endDrag() {
+        if (!pointerActive) return;
+        pointerActive = false;
+
         if (!dragging) return;
 
         dragging = false;
@@ -405,8 +422,21 @@
 
       viewport.addEventListener("pointerdown", onPointerDown);
       viewport.addEventListener("pointermove", onPointerMove);
-      viewport.addEventListener("pointerup", endDrag);
-      viewport.addEventListener("pointercancel", endDrag);
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+      viewport.addEventListener(
+        "click",
+        (event) => {
+          if (!suppressClick || event.detail === 0) return;
+          suppressClick = false;
+
+          if (event.target.closest("a")) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        },
+        true
+      );
 
       carousel.addEventListener("pointerenter", (event) => {
         if (event.pointerType === "mouse") hoverPaused = true;

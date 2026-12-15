@@ -156,16 +156,14 @@
           <p class="hero__meta">Приём с 15 лет, очно и онлайн</p>
         </div>
 
-        <figure class="portrait-placeholder" aria-labelledby="portrait-caption">
-          <div class="portrait-placeholder__frame" aria-hidden="true">
-            <span class="portrait-placeholder__corner portrait-placeholder__corner--tl"></span>
-            <span class="portrait-placeholder__corner portrait-placeholder__corner--tr"></span>
-            <span class="portrait-placeholder__corner portrait-placeholder__corner--bl"></span>
-            <span class="portrait-placeholder__corner portrait-placeholder__corner--br"></span>
-            <span class="portrait-placeholder__monogram">ИЧ</span>
-            <span class="portrait-placeholder__caption">Фото появится позже</span>
+        <figure class="portrait">
+          <div class="portrait__frame">
+            <img class="portrait__image" src="assets/images/ilya-chenskiy.jpg" srcset="assets/images/ilya-chenskiy-480.jpg 480w, assets/images/ilya-chenskiy.jpg 853w" sizes="(max-width: 900px) 420px, 470px" width="853" height="1066" alt="Илья Ченский, врач-психиатр" fetchpriority="high" decoding="async">
+            <span class="portrait__corner portrait__corner--tl"></span>
+            <span class="portrait__corner portrait__corner--tr"></span>
+            <span class="portrait__corner portrait__corner--bl"></span>
+            <span class="portrait__corner portrait__corner--br"></span>
           </div>
-          <figcaption class="visually-hidden" id="portrait-caption">Плейсхолдер для портрета Ильи Ченского</figcaption>
         </figure>
       </div>
     </section>
@@ -276,76 +274,70 @@
           <div class="documents-carousel__viewport" data-carousel-viewport>
             <ul class="documents-track" id="documents-track" data-carousel-track>
           <li>
-            <figure class="document-placeholder">
-              <div class="document-placeholder__frame" aria-hidden="true">
-                <svg class="icon icon--document" width="40" height="40" viewBox="0 0 40 40" fill="none">
-                  <path d="M12 6.5h10.5L29 13v20.5H12V6.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-                  <path d="M22.5 6.5V13H29M16 19.5h9M16 24.5h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>Скан документа</span>
-              </div>
-              <figcaption>Диплом</figcaption>
-            </figure>
+            <a class="document-card" href="assets/documents/diplom-specialista.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Открыть документ «Диплом» в PDF (новая вкладка)" draggable="false">
+              <figure class="document-card__figure">
+                <span class="document-card__frame">
+                  <img class="document-card__image" src="assets/documents/diplom-specialista.jpg" alt="Скан диплома специалиста с приложением Ильи Ченского" loading="lazy" decoding="async" draggable="false">
+                  <span class="document-card__type" aria-hidden="true">PDF</span>
+                </span>
+                <figcaption>Диплом</figcaption>
+              </figure>
+            </a>
           </li>
           <li>
-            <figure class="document-placeholder">
-              <div class="document-placeholder__frame" aria-hidden="true">
-                <svg class="icon icon--document" width="40" height="40" viewBox="0 0 40 40" fill="none">
-                  <path d="M12 6.5h10.5L29 13v20.5H12V6.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-                  <path d="M22.5 6.5V13H29M16 19.5h9M16 24.5h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>Скан документа</span>
-              </div>
-              <figcaption>Ординатура</figcaption>
-            </figure>
+            <a class="document-card" href="assets/documents/diplom-ordinatura.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Открыть документ «Ординатура» в PDF (новая вкладка)" draggable="false">
+              <figure class="document-card__figure">
+                <span class="document-card__frame">
+                  <img class="document-card__image" src="assets/documents/diplom-ordinatura.jpg" alt="Скан диплома об окончании ординатуры Ильи Ченского" loading="lazy" decoding="async" draggable="false">
+                  <span class="document-card__type" aria-hidden="true">PDF</span>
+                </span>
+                <figcaption>Ординатура</figcaption>
+              </figure>
+            </a>
           </li>
           <li>
-            <figure class="document-placeholder">
-              <div class="document-placeholder__frame" aria-hidden="true">
-                <svg class="icon icon--document" width="40" height="40" viewBox="0 0 40 40" fill="none">
-                  <path d="M12 6.5h10.5L29 13v20.5H12V6.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-                  <path d="M22.5 6.5V13H29M16 19.5h9M16 24.5h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>Скан документа</span>
-              </div>
-              <figcaption>Благодарность НМИЦ им. В. М. Бехтерева</figcaption>
-            </figure>
+            <a class="document-card" href="assets/documents/blagodarnost-bekhtereva.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Открыть документ «Благодарность НМИЦ им. В. М. Бехтерева» в PDF (новая вкладка)" draggable="false">
+              <figure class="document-card__figure">
+                <span class="document-card__frame">
+                  <img class="document-card__image" src="assets/documents/blagodarnost-bekhtereva.jpg" alt="Скан благодарности НМИЦ им. В. М. Бехтерева Илье Ченскому" loading="lazy" decoding="async" draggable="false">
+                  <span class="document-card__type" aria-hidden="true">PDF</span>
+                </span>
+                <figcaption>Благодарность НМИЦ им. В. М. Бехтерева</figcaption>
+              </figure>
+            </a>
           </li>
           <li>
-            <figure class="document-placeholder">
-              <div class="document-placeholder__frame" aria-hidden="true">
-                <svg class="icon icon--document" width="40" height="40" viewBox="0 0 40 40" fill="none">
-                  <path d="M12 6.5h10.5L29 13v20.5H12V6.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-                  <path d="M22.5 6.5V13H29M16 19.5h9M16 24.5h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>Скан документа</span>
-              </div>
-              <figcaption>Грамота НМИЦ ПН им. В. М. Бехтерева — 1</figcaption>
-            </figure>
+            <a class="document-card" href="assets/documents/gramota-bekhtereva-1.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Открыть документ «Грамота НМИЦ ПН им. В. М. Бехтерева — 1» в PDF (новая вкладка)" draggable="false">
+              <figure class="document-card__figure">
+                <span class="document-card__frame">
+                  <img class="document-card__image" src="assets/documents/gramota-bekhtereva-1.jpg" alt="Скан грамоты НМИЦ ПН им. В. М. Бехтерева за достижения в научной деятельности" loading="lazy" decoding="async" draggable="false">
+                  <span class="document-card__type" aria-hidden="true">PDF</span>
+                </span>
+                <figcaption>Грамота НМИЦ ПН им. В. М. Бехтерева — 1</figcaption>
+              </figure>
+            </a>
           </li>
           <li>
-            <figure class="document-placeholder">
-              <div class="document-placeholder__frame" aria-hidden="true">
-                <svg class="icon icon--document" width="40" height="40" viewBox="0 0 40 40" fill="none">
-                  <path d="M12 6.5h10.5L29 13v20.5H12V6.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-                  <path d="M22.5 6.5V13H29M16 19.5h9M16 24.5h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>Скан документа</span>
-              </div>
-              <figcaption>Грамота НМИЦ ПН им. В. М. Бехтерева — 2</figcaption>
-            </figure>
+            <a class="document-card" href="assets/documents/gramota-bekhtereva-2.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Открыть документ «Грамота НМИЦ ПН им. В. М. Бехтерева — 2» в PDF (новая вкладка)" draggable="false">
+              <figure class="document-card__figure">
+                <span class="document-card__frame">
+                  <img class="document-card__image" src="assets/documents/gramota-bekhtereva-2.jpg" alt="Скан грамоты НМИЦ ПН им. В. М. Бехтерева за профессиональные достижения" loading="lazy" decoding="async" draggable="false">
+                  <span class="document-card__type" aria-hidden="true">PDF</span>
+                </span>
+                <figcaption>Грамота НМИЦ ПН им. В. М. Бехтерева — 2</figcaption>
+              </figure>
+            </a>
           </li>
           <li>
-            <figure class="document-placeholder">
-              <div class="document-placeholder__frame" aria-hidden="true">
-                <svg class="icon icon--document" width="40" height="40" viewBox="0 0 40 40" fill="none">
-                  <path d="M12 6.5h10.5L29 13v20.5H12V6.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-                  <path d="M22.5 6.5V13H29M16 19.5h9M16 24.5h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>Скан документа</span>
-              </div>
-              <figcaption>Диплом призёра IV Бехтеревской олимпиады</figcaption>
-            </figure>
+            <a class="document-card" href="assets/documents/diplom-olimpiada.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Открыть документ «Сертификат призёра IV Бехтеревской олимпиады» в PDF (новая вкладка)" draggable="false">
+              <figure class="document-card__figure">
+                <span class="document-card__frame">
+                  <img class="document-card__image" src="assets/documents/diplom-olimpiada.jpg" alt="Скан сертификата призёра IV Бехтеревской олимпиады Ильи Ченского" loading="lazy" decoding="async" draggable="false">
+                  <span class="document-card__type" aria-hidden="true">PDF</span>
+                </span>
+                <figcaption>Сертификат призёра IV Бехтеревской олимпиады</figcaption>
+              </figure>
+            </a>
           </li>
             </ul>
           </div>

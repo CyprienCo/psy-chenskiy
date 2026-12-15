@@ -496,23 +496,18 @@ button {
   line-height: 1.4;
 }
 
-.portrait-placeholder {
+.portrait {
   width: 100%;
   max-width: 470px;
   aspect-ratio: 4 / 5;
   justify-self: end;
 }
 
-.portrait-placeholder__frame {
+.portrait__frame {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
   width: 100%;
   height: 100%;
-  padding: 32px;
+  padding: 0;
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: 4px;
@@ -520,23 +515,14 @@ button {
   box-shadow: 0 22px 54px rgba(35, 29, 23, 0.14);
 }
 
-.portrait-placeholder__monogram {
-  color: var(--ochre-600);
-  font-size: clamp(5.5rem, 11vw, 9rem);
-  font-weight: 650;
-  line-height: 0.85;
-  letter-spacing: -0.045em;
+.portrait__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.portrait-placeholder__caption {
-  color: var(--ink-600);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.3;
-  text-align: center;
-}
-
-.portrait-placeholder__corner {
+.portrait__corner {
   position: absolute;
   width: 22px;
   height: 22px;
@@ -545,25 +531,25 @@ button {
   opacity: 0.55;
 }
 
-.portrait-placeholder__corner--tl {
+.portrait__corner--tl {
   top: 17px;
   left: 17px;
   border-width: 1px 0 0 1px;
 }
 
-.portrait-placeholder__corner--tr {
+.portrait__corner--tr {
   top: 17px;
   right: 17px;
   border-width: 1px 1px 0 0;
 }
 
-.portrait-placeholder__corner--bl {
+.portrait__corner--bl {
   bottom: 17px;
   left: 17px;
   border-width: 0 0 1px 1px;
 }
 
-.portrait-placeholder__corner--br {
+.portrait__corner--br {
   right: 17px;
   bottom: 17px;
   border-width: 0 1px 1px 0;
@@ -877,31 +863,58 @@ button {
   transition: none;
 }
 
-.document-placeholder {
+.document-card {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.document-card__figure {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-width: 0;
 }
 
-.document-placeholder__frame {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+.document-card__frame {
+  position: relative;
+  display: block;
   aspect-ratio: 4 / 5;
-  padding: 16px;
-  border: 1px dashed var(--line-strong);
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
   background: var(--milk-50);
-  color: var(--ochre-600);
-  font-size: 14px;
-  line-height: 1.3;
-  text-align: center;
 }
 
-.document-placeholder figcaption {
+.document-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.document-card__type {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--milk-50);
+  color: var(--ink-700);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.document-card:hover .document-card__frame,
+.document-card:focus-visible .document-card__frame {
+  border-color: var(--terracotta-600);
+}
+
+.document-card figcaption {
   color: var(--ink-700);
   font-size: 14px;
   line-height: 1.35;
@@ -1200,7 +1213,7 @@ h4 {
 .brand__name small,
 .site-footer__title,
 .publications__col h4,
-.document-placeholder__frame,
+.document-card__frame,
 .skip-link {
   font-family: var(--font-sans);
 }
@@ -1290,24 +1303,11 @@ h4 {
   border-top: 3px double var(--ink-900);
 }
 
-.portrait-placeholder__frame {
+.portrait__frame {
   border: 1px solid var(--ink-700);
   border-radius: 0;
   background-color: var(--milk-50);
-  background-image: radial-gradient(rgba(35, 29, 23, 0.09) 0.8px, transparent 0.9px);
-  background-size: 5px 5px;
   box-shadow: none;
-}
-
-.portrait-placeholder__monogram {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
-
-.portrait-placeholder__caption {
-  font-family: var(--font-serif);
-  font-size: 15px;
 }
 
 .profile__body p:first-child::first-letter {
@@ -1384,17 +1384,12 @@ h4 {
   border-radius: 0;
 }
 
-.document-placeholder__frame {
+.document-card__frame {
   border: 1px solid var(--line-strong);
   border-radius: 0;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
-.document-placeholder figcaption {
+.document-card figcaption {
   font-family: var(--font-serif);
   font-size: 15px;
 }
@@ -1518,7 +1513,7 @@ h4 {
     padding-block: 40px 56px;
   }
 
-  .portrait-placeholder {
+  .portrait {
     justify-self: start;
     max-width: 420px;
   }
@@ -1670,9 +1665,8 @@ h4 {
     gap: 12px;
   }
 
-  .document-placeholder__frame {
+  .document-card__frame {
     padding: 10px;
-    font-size: 13px;
   }
 
   .publications__list p {
