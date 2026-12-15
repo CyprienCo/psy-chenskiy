@@ -1180,6 +1180,13 @@ button {
 }
 
 /* Газетный стиль */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sans);
+}
+
 .site-header {
   border-top: 4px solid var(--terracotta-600);
   border-bottom: 3px double var(--ink-900);
@@ -1211,8 +1218,8 @@ button {
 }
 
 .brand__name {
-  font-family: var(--font-serif);
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
 }
 
 .brand__name small {
@@ -1270,9 +1277,6 @@ button {
 .hero__title {
   padding-bottom: clamp(18px, 2.2vw, 26px);
   border-bottom: 3px double var(--ink-900);
-  font-family: var(--font-serif);
-  letter-spacing: -0.02em;
-  line-height: 0.9;
 }
 
 .hero__title-role {
@@ -1284,11 +1288,6 @@ button {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.section-title {
-  font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .section + .section,
@@ -1333,11 +1332,8 @@ button {
 .subsection-title,
 .principles__list strong,
 .price-value {
-  font-weight: 700;
-}
-
-.profile__subtitle {
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-weight: 600;
 }
 
 .directions-list li {
