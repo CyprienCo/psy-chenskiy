@@ -200,6 +200,225 @@
     update();
   }
 
+  function initDocumentViewer() {
+    const viewer = document.getElementById("document-viewer");
+    if (!viewer || typeof viewer.showModal !== "function") return;
+
+    const viewerTitle = document.getElementById("document-viewer-title");
+    const stage = viewer.querySelector("[data-viewer-stage]");
+    const image = viewer.querySelector("[data-viewer-image]");
+    const zoomOut = viewer.querySelector("[data-viewer-zoom-out]");
+    const zoomReset = viewer.querySelector("[data-viewer-zoom-reset]");
+    const zoomIn = viewer.querySelector("[data-viewer-zoom-in]");
+    const closeButton = viewer.querySelector("[data-viewer-close]");
+
+    if (!viewerTitle || !stage || !image || !zoomOut || !zoomReset || !zoomIn || !closeButton) {
+      return;
+    }
+
+    const MIN_SCALE = 1;
+    const MAX_SCALE = 4;
+    let scale = MIN_SCALE;
+    let translateX = 0;
+    let translateY = 0;
+    let baseWidth = 0;
+    let baseHeight = 0;
+    let loaded = false;
+    let panning = false;
+    let panStartX = 0;
+    let panStartY = 0;
+    let panStartTranslateX = 0;
+    let panStartTranslateY = 0;
+    let lastTrigger = null;
+
+    function fitImage() {
+      if (!image.naturalWidth || !image.naturalHeight || !stage.clientWidth || !stage.clientHeight) {
+        return;
+      }
+
+      const ratio = Math.min(
+        stage.clientWidth / image.naturalWidth,
+        stage.clientHeight / image.naturalHeight
+      );
+      baseWidth = image.naturalWidth * ratio;
+      baseHeight = image.naturalHeight * ratio;
+      image.style.width = `${baseWidth}px`;
+      image.style.height = `${baseHeight}px`;
+    }
+
+    function clampPan() {
+      if (!baseWidth || !baseHeight) return;
+
+      const maxX = Math.max(0, (baseWidth * scale - stage.clientWidth) / 2);
+      const maxY = Math.max(0, (baseHeight * scale - stage.clientHeight) / 2);
+      translateX = Math.max(-maxX, Math.min(maxX, translateX));
+      translateY = Math.max(-maxY, Math.min(maxY, translateY));
+    }
+
+    function applyTransform() {
+      image.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+      zoomReset.textContent = `${Math.round(scale * 100)}%`;
+      viewer.classList.toggle("is-zoomed", scale > MIN_SCALE + 0.001);
+    }
+
+    function resetZoom() {
+      scale = MIN_SCALE;
+      translateX = 0;
+      translateY = 0;
+      panning = false;
+      viewer.classList.remove("is-panning");
+      applyTransform();
+    }
+
+    function zoomAt(clientX, clientY, factor) {
+      if (!loaded) return;
+
+      const nextScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale * factor));
+      if (Math.abs(nextScale - scale) < 0.001) return;
+
+      const rect = stage.getBoundingClientRect();
+      const centerX = clientX - (rect.left + rect.width / 2);
+      const centerY = clientY - (rect.top + rect.height / 2);
+      const ratio = nextScale / scale;
+
+      translateX = centerX - (centerX - translateX) * ratio;
+      translateY = centerY - (centerY - translateY) * ratio;
+      scale = nextScale;
+      clampPan();
+      applyTransform();
+    }
+
+    function zoomFromCenter(factor) {
+      const rect = stage.getBoundingClientRect();
+      zoomAt(rect.left + rect.width / 2, rect.top + rect.height / 2, factor);
+    }
+
+    function openViewer(card, source) {
+      const caption = card.querySelector("figcaption");
+      const cardImage = card.querySelector("img");
+      const title = caption ? caption.textContent.trim() : "Документ";
+
+      lastTrigger = card;
+      loaded = false;
+      scale = MIN_SCALE;
+      translateX = 0;
+      translateY = 0;
+      baseWidth = 0;
+      baseHeight = 0;
+      panning = false;
+      viewer.classList.remove("is-zoomed", "is-panning");
+      image.style.width = "";
+      image.style.height = "";
+      image.style.transform = "";
+      zoomReset.textContent = "100%";
+      viewerTitle.textContent = title;
+      image.alt = (cardImage && cardImage.alt) || title;
+
+      if (!viewer.open) viewer.showModal();
+      document.documentElement.classList.add("is-viewer-open");
+      image.removeAttribute("src");
+      image.src = source;
+    }
+
+    image.addEventListener("load", () => {
+      if (!viewer.open) return;
+      loaded = true;
+      fitImage();
+      resetZoom();
+    });
+
+    image.addEventListener("error", () => {
+      loaded = false;
+    });
+
+    zoomIn.addEventListener("click", () => zoomFromCenter(1.25));
+    zoomOut.addEventListener("click", () => zoomFromCenter(1 / 1.25));
+    zoomReset.addEventListener("click", resetZoom);
+    closeButton.addEventListener("click", () => viewer.close());
+
+    stage.addEventListener(
+      "wheel",
+      (event) => {
+        if (!viewer.open || !loaded || !event.deltaY) return;
+        event.preventDefault();
+        zoomAt(event.clientX, event.clientY, Math.exp(-event.deltaY * 0.0015));
+      },
+      { passive: false }
+    );
+
+    stage.addEventListener("pointerdown", (event) => {
+      if (!loaded || scale <= MIN_SCALE + 0.001 || event.button !== 0) return;
+
+      panning = true;
+      panStartX = event.clientX;
+      panStartY = event.clientY;
+      panStartTranslateX = translateX;
+      panStartTranslateY = translateY;
+      stage.setPointerCapture?.(event.pointerId);
+      viewer.classList.add("is-panning");
+      event.preventDefault();
+    });
+
+    stage.addEventListener("pointermove", (event) => {
+      if (!panning) return;
+
+      translateX = panStartTranslateX + (event.clientX - panStartX);
+      translateY = panStartTranslateY + (event.clientY - panStartY);
+      clampPan();
+      applyTransform();
+    });
+
+    function endPan(event) {
+      if (!panning) return;
+      panning = false;
+      viewer.classList.remove("is-panning");
+      stage.releasePointerCapture?.(event.pointerId);
+    }
+
+    stage.addEventListener("pointerup", endPan);
+    stage.addEventListener("pointercancel", endPan);
+
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer) viewer.close();
+    });
+
+    viewer.addEventListener("close", () => {
+      document.documentElement.classList.remove("is-viewer-open");
+      loaded = false;
+      panning = false;
+      viewer.classList.remove("is-zoomed", "is-panning");
+      image.removeAttribute("src");
+
+      if (lastTrigger && lastTrigger.isConnected) {
+        lastTrigger.focus({ preventScroll: true });
+      }
+    });
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => {
+        if (!viewer.open || !loaded) return;
+        fitImage();
+        clampPan();
+        applyTransform();
+      }).observe(stage);
+    }
+
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      const card = event.target.closest?.(".document-card");
+      if (!card) return;
+
+      const source = card.dataset.documentPreview;
+      if (!source) return;
+
+      event.preventDefault();
+      openViewer(card, source);
+    });
+  }
+
   function initCarousels() {
     document.querySelectorAll("[data-carousel]").forEach((carousel) => {
       const track = carousel.querySelector("[data-carousel-track]");
@@ -235,7 +454,10 @@
       function cloneItem(item) {
         const clone = item.cloneNode(true);
         clone.setAttribute("aria-hidden", "true");
-        clone.inert = true;
+        clone.querySelectorAll("a.document-card").forEach((link) => {
+          link.removeAttribute("href");
+          link.removeAttribute("target");
+        });
         return clone;
       }
 
@@ -482,7 +704,15 @@
       renderPosition(false);
 
       window.setInterval(() => {
-        if (userPaused || hoverPaused || focusPaused || dragging || animating || document.hidden) {
+        if (
+          userPaused ||
+          hoverPaused ||
+          focusPaused ||
+          dragging ||
+          animating ||
+          document.hidden ||
+          document.documentElement.classList.contains("is-viewer-open")
+        ) {
           return;
         }
         moveBy(1);
@@ -612,6 +842,7 @@
   initScrollSpy();
   initBackToTop();
   initCopyButtons();
+  initDocumentViewer();
   initCarousels();
   initAnalytics();
 })();

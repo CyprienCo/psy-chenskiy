@@ -868,6 +868,7 @@ button {
   min-width: 0;
   color: inherit;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .document-card__figure {
@@ -894,7 +895,7 @@ button {
   object-fit: contain;
 }
 
-.document-card__type {
+.document-card__action {
   position: absolute;
   right: 10px;
   bottom: 10px;
@@ -907,6 +908,7 @@ button {
   font-weight: 600;
   letter-spacing: 0.08em;
   line-height: 1;
+  text-transform: uppercase;
 }
 
 .document-card:hover .document-card__frame,
@@ -1903,6 +1905,189 @@ h4 {
 .no-js .documents-carousel__progress-row,
 .no-js .copy-button {
   display: none;
+}
+
+/* Просмотр документов */
+html.is-viewer-open {
+  overflow: hidden;
+}
+
+html.is-viewer-open .back-to-top,
+html.is-viewer-open .cookie-banner {
+  display: none;
+}
+
+.document-viewer {
+  position: fixed;
+  inset: 0;
+  width: min(94vw, 1240px);
+  height: min(92vh, 900px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ink-900);
+  border-radius: 0;
+  background: var(--milk-50);
+  color: var(--ink-900);
+}
+
+.document-viewer::backdrop {
+  background: rgba(35, 29, 23, 0.8);
+}
+
+.document-viewer__panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--milk-50);
+}
+
+.document-viewer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 3px double var(--ink-900);
+  background: var(--milk-50);
+}
+
+.document-viewer__title {
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.document-viewer__tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.document-viewer__button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 9px;
+  border: 1px solid var(--ink-700);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-900);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out);
+}
+
+.document-viewer__button:hover {
+  border-color: var(--ink-900);
+  background: var(--ink-900);
+  color: var(--milk-50);
+}
+
+.document-viewer__button--reset {
+  min-width: 58px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.document-viewer__button--close {
+  font-size: 21px;
+  line-height: 0.9;
+}
+
+.document-viewer__stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ink-900);
+  cursor: zoom-in;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.document-viewer.is-zoomed .document-viewer__stage {
+  cursor: grab;
+}
+
+.document-viewer.is-panning .document-viewer__stage {
+  cursor: grabbing;
+}
+
+.document-viewer__image {
+  flex: none;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.document-viewer__hint {
+  margin: 0;
+  padding: 9px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-600);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .document-viewer {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border: 0;
+  }
+
+  .document-viewer__head {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .document-viewer__title {
+    font-size: 15px;
+  }
+
+  .document-viewer__button {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+
+  .document-viewer__button--reset {
+    min-width: 50px;
+    font-size: 10px;
+  }
+
+  .document-viewer__hint {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
