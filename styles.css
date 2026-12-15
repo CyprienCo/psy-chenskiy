@@ -10,7 +10,7 @@
 :root {
   --font-sans: "Medeo Sans", "Segoe UI", Arial, sans-serif;
 
-  --milk-50: #fefbf4;
+  --milk-50: #fffdf9;
   --milk-100: #faf5eb;
   --milk-200: #f3e9da;
 
@@ -438,15 +438,7 @@ button {
 
 .hero__title span {
   display: block;
-}
-
-.hero__role {
-  margin-top: 24px;
-  color: var(--ink-on-ochre);
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 0.005em;
+  white-space: nowrap;
 }
 
 .hero__lead {
@@ -590,43 +582,72 @@ button {
 }
 
 /* О себе */
-.about__grid {
+.profile__grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-  gap: clamp(28px, 6vw, 96px);
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+  grid-template-areas:
+    "main principles"
+    "directions directions";
+  column-gap: clamp(28px, 6vw, 96px);
+  row-gap: clamp(24px, 3vw, 36px);
   align-items: start;
 }
 
-.about__body {
-  padding-top: 8px;
+.profile__main {
+  grid-area: main;
+  min-width: 0;
 }
 
-.about__body p {
+.profile__title {
+  margin-bottom: clamp(20px, 2.6vw, 30px);
+}
+
+.profile__body p {
   max-width: 68ch;
   font-size: 19px;
   line-height: 1.65;
 }
 
-.about__body p + p {
+.profile__body p + p {
   margin-top: 1.15em;
 }
 
-.principles-section .principles__list {
-  margin-top: clamp(28px, 4vw, 44px);
+.profile__principles {
+  grid-area: principles;
+  min-width: 0;
+}
+
+.profile__directions {
+  grid-area: directions;
+  padding-top: clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--line);
+}
+
+.profile__subtitle {
+  margin: 0 0 clamp(18px, 2.4vw, 26px);
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .principles__list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 36px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
 }
 
 .principles__list li {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-top: 16px;
+  gap: 6px;
+  padding: 14px 0;
   border-top: 1px solid var(--line-strong);
+}
+
+.principles__list li:last-child {
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .principles__list strong {
@@ -644,38 +665,21 @@ button {
 }
 
 /* Направления */
-.directions__title {
-  margin-bottom: clamp(28px, 4vw, 44px);
-}
-
 .directions-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .directions-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  min-height: 70px;
-  padding: 17px 20px;
+  min-height: 68px;
+  padding: 14px 16px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--milk-50);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.35;
-}
-
-.directions-list li::before {
-  content: "";
-  flex: none;
-  width: 7px;
-  height: 7px;
-  margin-top: 0.6em;
-  border-radius: 50%;
-  background: var(--terracotta-600);
 }
 
 /* Образование */
@@ -1138,6 +1142,10 @@ button {
 
 /* Адаптив */
 @media (max-width: 1100px) {
+  .directions-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .site-footer__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1199,9 +1207,17 @@ button {
     max-width: 420px;
   }
 
-  .about__grid {
+  .profile__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    grid-template-areas:
+      "main"
+      "principles"
+      "directions";
+    row-gap: 28px;
+  }
+
+  .directions-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .section-head,
@@ -1279,7 +1295,7 @@ button {
   }
 
   .hero__title {
-    font-size: clamp(3.5rem, 16.5vw, 5rem);
+    font-size: clamp(2.25rem, 12.4vw, 3rem);
   }
 
   .hero__lead {
@@ -1313,25 +1329,12 @@ button {
     font-size: clamp(2rem, 10vw, 2.7rem);
   }
 
-  .about__body p {
+  .profile__body p {
     font-size: 18px;
-  }
-
-  .principles__list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-
-  .principles__list li {
-    padding-top: 14px;
   }
 
   .principles__list span {
     max-width: 48ch;
-  }
-
-  .principles-section .principles__list {
-    margin-top: 28px;
   }
 
   .directions-list {
