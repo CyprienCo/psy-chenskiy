@@ -431,7 +431,13 @@ button {
 
 /* Первый экран */
 .hero {
-  background: var(--ochre-300);
+  background-color: var(--ochre-300);
+  background-image:
+    radial-gradient(ellipse 70% 85% at 82% 12%, rgba(255, 246, 224, 0.22) 0%, rgba(255, 246, 224, 0) 62%),
+    radial-gradient(ellipse 70% 85% at 8% 95%, rgba(134, 84, 38, 0.1) 0%, rgba(134, 84, 38, 0) 60%),
+    radial-gradient(rgba(35, 29, 23, 0.06) 0.65px, transparent 0.75px);
+  background-size: auto, auto, 5px 5px;
+  background-repeat: no-repeat, no-repeat, repeat;
   border-bottom: 1px solid var(--line);
 }
 
