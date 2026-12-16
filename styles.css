@@ -431,14 +431,8 @@ button {
 
 /* Первый экран */
 .hero {
-  background-color: var(--ochre-300);
-  background-image:
-    radial-gradient(ellipse 70% 85% at 82% 12%, rgba(255, 246, 224, 0.22) 0%, rgba(255, 246, 224, 0) 62%),
-    radial-gradient(ellipse 70% 85% at 8% 95%, rgba(134, 84, 38, 0.1) 0%, rgba(134, 84, 38, 0) 60%),
-    radial-gradient(rgba(35, 29, 23, 0.06) 0.65px, transparent 0.75px);
-  background-size: auto, auto, 5px 5px;
-  background-repeat: no-repeat, no-repeat, repeat;
-  border-bottom: 1px solid var(--line);
+  background: var(--milk-200);
+  border-bottom: 3px double var(--ink-900);
 }
 
 .hero__grid {
@@ -455,7 +449,7 @@ button {
 
 .hero__title {
   font-size: clamp(3.5rem, 7.4vw, 6.25rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.035em;
   text-wrap: balance;
@@ -469,12 +463,13 @@ button {
 .hero__title-role {
   font-size: 0.82em;
   font-weight: 400;
+  color: var(--terracotta-600);
 }
 
 .hero__text {
   max-width: 47ch;
   margin-top: clamp(26px, 2.8vw, 36px);
-  color: var(--ink-on-ochre);
+  color: var(--ink-700);
   font-family: var(--font-sans);
   font-size: 19px;
   line-height: 1.55;
@@ -490,7 +485,7 @@ button {
 
 .hero__meta {
   margin-top: 22px;
-  color: var(--ink-on-ochre);
+  color: var(--ink-700);
   font-size: 17px;
   font-weight: 500;
   line-height: 1.4;
@@ -614,6 +609,10 @@ button {
   font-family: var(--font-sans);
   font-size: 20px;
   line-height: 1.65;
+}
+
+.profile__body > p + p {
+  margin-top: 1.05em;
 }
 
 .profile__body {
@@ -893,22 +892,6 @@ button {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.document-card__action {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 4px 6px;
-  border: 1px solid var(--line-strong);
-  background: var(--milk-50);
-  color: var(--ink-700);
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  text-transform: uppercase;
 }
 
 .document-card:hover .document-card__frame,
@@ -1907,186 +1890,81 @@ h4 {
   display: none;
 }
 
-/* Просмотр документов */
-html.is-viewer-open {
-  overflow: hidden;
-}
-
-html.is-viewer-open .back-to-top,
-html.is-viewer-open .cookie-banner {
+/* Просмотр документов: PhotoSwipe */
+html.is-gallery-open .back-to-top,
+html.is-gallery-open .cookie-banner {
   display: none;
 }
 
-.document-viewer {
-  position: fixed;
-  inset: 0;
-  width: min(94vw, 1240px);
-  height: min(92vh, 900px);
-  max-width: none;
-  max-height: none;
-  margin: auto;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--ink-900);
-  border-radius: 0;
-  background: var(--milk-50);
-  color: var(--ink-900);
-}
-
-.document-viewer::backdrop {
-  background: rgba(35, 29, 23, 0.8);
-}
-
-.document-viewer__panel {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: var(--milk-50);
-}
-
-.document-viewer__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 16px;
-  border-bottom: 3px double var(--ink-900);
-  background: var(--milk-50);
-}
-
-.document-viewer__title {
-  min-width: 0;
-  overflow: hidden;
-  margin: 0;
+.pswp {
+  --pswp-bg: #231d17;
+  --pswp-placeholder-bg: #2f2821;
+  --pswp-icon-color: #faf5eb;
+  --pswp-icon-color-secondary: #231d17;
   font-family: var(--font-sans);
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.document-viewer__tools {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 6px;
+.pswp :focus-visible {
+  outline-color: var(--milk-50);
 }
 
-.document-viewer__button {
-  display: inline-grid;
-  place-items: center;
-  min-width: 38px;
-  height: 38px;
-  padding: 0 9px;
-  border: 1px solid var(--ink-700);
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink-900);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
+/* Логотип в шапке */
+.site-header .brand {
+  gap: 12px;
+}
+
+.site-header .brand__logo {
+  width: 46px;
+  height: 46px;
+}
+
+.site-header .brand__name {
+  gap: 7px;
+  font-size: 21px;
+  font-weight: 800;
   line-height: 1;
-  cursor: pointer;
-  transition:
-    background-color 180ms var(--ease-out),
-    color 180ms var(--ease-out),
-    border-color 180ms var(--ease-out);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
-.document-viewer__button:hover {
-  border-color: var(--ink-900);
+.site-header .brand__name small {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 7px 3px;
   background: var(--ink-900);
   color: var(--milk-50);
-}
-
-.document-viewer__button--reset {
-  min-width: 58px;
   font-size: 11px;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  transition:
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
 }
 
-.document-viewer__button--close {
-  font-size: 21px;
-  line-height: 0.9;
-}
-
-.document-viewer__stage {
-  position: relative;
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  min-height: 0;
-  overflow: hidden;
-  background: var(--ink-900);
-  cursor: zoom-in;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.document-viewer.is-zoomed .document-viewer__stage {
-  cursor: grab;
-}
-
-.document-viewer.is-panning .document-viewer__stage {
-  cursor: grabbing;
-}
-
-.document-viewer__image {
-  flex: none;
-  max-width: none;
-  max-height: none;
-  pointer-events: none;
-  transform-origin: center center;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-.document-viewer__hint {
-  margin: 0;
-  padding: 9px 16px;
-  border-top: 1px solid var(--line);
-  color: var(--ink-600);
-  font-family: var(--font-sans);
-  font-size: 12px;
-  line-height: 1.35;
-  text-align: center;
+.site-header .brand:hover .brand__name small {
+  background: var(--terracotta-600);
 }
 
 @media (max-width: 680px) {
-  .document-viewer {
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-    border: 0;
+  .site-header .brand {
+    gap: 10px;
   }
 
-  .document-viewer__head {
-    gap: 8px;
-    padding: 10px 12px;
+  .site-header .brand__logo {
+    width: 34px;
+    height: 34px;
   }
 
-  .document-viewer__title {
+  .site-header .brand__name {
+    gap: 5px;
     font-size: 15px;
   }
 
-  .document-viewer__button {
-    min-width: 34px;
-    height: 34px;
-    padding: 0 7px;
-    font-size: 12px;
-  }
-
-  .document-viewer__button--reset {
-    min-width: 50px;
-    font-size: 10px;
-  }
-
-  .document-viewer__hint {
-    padding: 8px 12px;
+  .site-header .brand__name small {
+    padding: 3px 5px 2px;
     font-size: 11px;
+    letter-spacing: 0.08em;
   }
 }
 

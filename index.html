@@ -30,6 +30,7 @@
   <link rel="preload" href="assets/fonts/medeo-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/medeo-sans-variable-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/medeo-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/photoswipe/photoswipe.css">
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.remove('no-js');</script>
@@ -109,6 +110,7 @@
 
   <script src="site.config.js" defer></script>
   <script src="script.js" defer></script>
+  <script type="module" src="assets/js/document-gallery.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -174,10 +176,11 @@
           <div class="profile__main">
             <h2 class="section-title profile__title" id="about-title">О себе</h2>
             <div class="profile__body">
-              <p>Я врач-психиатр. Считаю, что врачу прежде всего необходимо слушать и слышать человека — вместе мы подберём наиболее подходящий именно вам вид помощи с учётом всех индивидуальных особенностей и потребностей. Всегда стремлюсь обсудить все детали состояния и варианты терапии, открыт к диалогу и совместному принятию решений, касающихся вашего здоровья.</p>
+              <p>Я считаю, что врачу прежде всего необходимо слушать и слышать человека — вместе мы подберём наиболее подходящий именно вам вид помощи с учётом всех индивидуальных особенностей и потребностей.</p>
+              <p>Всегда стремлюсь обсудить все детали состояния и варианты терапии, открыт к диалогу и совместному принятию решений, касающихся вашего здоровья.</p>
               <ul class="profile__body-list">
-                <li>В своей работе сочетаю бережный индивидуализированный подход с современными принципами научно обоснованного лечения, в котором нет места лишним и ненужным препаратам.</li>
-                <li>Имею опыт работы со сложными клиническими случаями и тяжёлыми, резистентными состояниями.</li>
+                <li>В своей работе сочетаю <strong>бережный индивидуализированный подход</strong> с <strong>современными принципами научно обоснованного лечения</strong>, в котором нет места лишним и ненужным препаратам.</li>
+                <li>Имею опыт работы со <strong>сложными клиническими случаями</strong> и тяжёлыми, резистентными состояниями.</li>
               </ul>
             </div>
           </div>
@@ -187,15 +190,15 @@
             <ul class="principles__list">
               <li>
                 <strong>Доказательность</strong>
-                <span>Только научно обоснованные методы лечения.</span>
+                <span>Научно обоснованные методы лечения.</span>
               </li>
               <li>
                 <strong>Онлайн-связь</strong>
-                <span>Всегда на связи с клиентами в переписке.</span>
+                <span>Поддерживаю связь с клиентами в переписке.</span>
               </li>
               <li>
-                <strong>Без переплат</strong>
-                <span>Не назначаем лишних исследований и консультаций.</span>
+                <strong>Индивидуальный подход</strong>
+                <span>Внимателен к деталям и обстоятельствам каждого пациента.</span>
               </li>
             </ul>
           </div>
@@ -274,66 +277,60 @@
           <div class="documents-carousel__viewport" data-carousel-viewport>
             <ul class="documents-track" id="documents-track" data-carousel-track>
           <li>
-            <a class="document-card" href="assets/documents/diplom-specialista-full.jpg" data-document-preview="assets/documents/diplom-specialista-full.jpg" type="image/jpeg" target="_blank" rel="noopener" aria-label="Открыть увеличенный просмотр документа «Диплом»" draggable="false">
+            <a class="document-card" href="assets/documents/diplom-specialista-full.jpg" data-document-preview="assets/documents/diplom-specialista-full.jpg" data-document-width="1644" data-document-height="1152" type="image/jpeg" target="_blank" rel="noopener" aria-label="Открыть увеличенный просмотр документа «Диплом»" draggable="false">
               <figure class="document-card__figure">
                 <span class="document-card__frame">
                   <img class="document-card__image" src="assets/documents/diplom-specialista.jpg" alt="Скан диплома специалиста с приложением Ильи Ченского" loading="lazy" decoding="async" draggable="false">
-                  <span class="document-card__action" aria-hidden="true">Увеличить</span>
                 </span>
                 <figcaption>Диплом</figcaption>
               </figure>
             </a>
           </li>
           <li>
-            <a class="document-card" href="assets/documents/diplom-ordinatura-full.jpg" data-document-preview="assets/documents/diplom-ordinatura-full.jpg" type="image/jpeg" target="_blank" rel="noopener" aria-label="Открыть увеличенный просмотр документа «Ординатура»" draggable="false">
+            <a class="document-card" href="assets/documents/diplom-ordinatura-full.jpg" data-document-preview="assets/documents/diplom-ordinatura-full.jpg" data-document-width="2000" data-document-height="1412" type="image/jpeg" target="_blank" rel="noopener" aria-label="Открыть увеличенный просмотр документа «Ординатура»" draggable="false">
               <figure class="document-card__figure">
                 <span class="document-card__frame">
                   <img class="document-card__image" src="assets/documents/diplom-ordinatura.jpg" alt="Скан диплома об окончании ординатуры Ильи Ченского" loading="lazy" decoding="async" draggable="false">
-                  <span class="document-card__action" aria-hidden="true">Увеличить</span>
                 </span>
                 <figcaption>Ординатура</figcaption>
               </figure>
             </a>
           </li>
           <li>
-            <a class="document-card" href="assets/documents/blagodarnost-bekhtereva-full.jpg" data-document-preview="assets/documents/blagodarnost-bekhtereva-full.jpg" type="image/jpeg" target="_blank" rel="noopener" aria-label="Открыть увеличенный просмотр документа «Благодарность НМИЦ им. В. М. Бехтерева»" draggable="false">
+            <a class="document-card" href="assets/documents/blagodarnost-bekhtereva-full.jpg" data-document-preview="assets/documents/blagodarnost-bekhtereva-full.jpg" data-document-width="1402" data-document-height="2000" type="image/jpeg" target="_blank" rel="noopener" aria-label="Открыть увеличенный просмотр документа «Благодарность НМИЦ им. В. М. Бехтерева»" draggable="false">
               <figure class="document-card__figure">
                 <span class="document-card__frame">
                   <img class="document-card__image" src="assets/documents/blagodarnost-bekhtereva.jpg" alt="Скан благодарности НМИЦ им. В. М. Бехтерева Илье Ченскому" loading="lazy" decoding="async" draggable="false">
-                  <span class="document-card__action" aria-hidden="true">Увеличить</span>
                 </span>
                 <figcaption>Благодарность НМИЦ им. В. М. Бехтерева</figcaption>
               </figure>
             </a>
           </li>
           <li>
-            <a class="document-card" href="assets/documents/gramota-bekhtereva-1-full.jpg" data-document-preview="assets/documents/gramota-bekhtereva-1-full.jpg" type="image/jpeg" target="_blank" rel="noopener" aria-label="Открыть увеличенный просмотр документа «Грамота НМИЦ ПН им. В. М. Бехтерева — 1»" draggable="false">
+            <a class="document-card" href="assets/documents/gramota-bekhtereva-1-full.jpg" data-document-preview="assets/documents/gramota-bekhtereva-1-full.jpg" data-document-width="1418" data-document-height="2000" type="image/jpeg" target="_blank" rel="noopener" aria-label="Открыть увеличенный просмотр документа «Грамота НМИЦ ПН им. В. М. Бехтерева — 1»" draggable="false">
               <figure class="document-card__figure">
                 <span class="document-card__frame">
                   <img class="document-card__image" src="assets/documents/gramota-bekhtereva-1.jpg" alt="Скан грамоты НМИЦ ПН им. В. М. Бехтерева за достижения в научной деятельности" loading="lazy" decoding="async" draggable="false">
-                  <span class="document-card__action" aria-hidden="true">Увеличить</span>
                 </span>
                 <figcaption>Грамота НМИЦ ПН им. В. М. Бехтерева — 1</figcaption>
               </figure>
             </a>
           </li>
           <li>
-            <a class="document-card" href="assets/documents/gramota-bekhtereva-2-full.jpg" data-document-preview="assets/documents/gramota-bekhtereva-2-full.jpg" type="image/jpeg" target="_blank" rel="noopener" aria-label="Открыть увеличенный просмотр документа «Грамота НМИЦ ПН им. В. М. Бехтерева — 2»" draggable="false">
+            <a class="document-card" href="assets/documents/gramota-bekhtereva-2-full.jpg" data-document-preview="assets/documents/gramota-bekhtereva-2-full.jpg" data-document-width="1409" data-document-height="2000" type="image/jpeg" target="_blank" rel="noopener" aria-label="Открыть увеличенный просмотр документа «Грамота НМИЦ ПН им. В. М. Бехтерева — 2»" draggable="false">
               <figure class="document-card__figure">
                 <span class="document-card__frame">
                   <img class="document-card__image" src="assets/documents/gramota-bekhtereva-2.jpg" alt="Скан грамоты НМИЦ ПН им. В. М. Бехтерева за профессиональные достижения" loading="lazy" decoding="async" draggable="false">
-                  <span class="document-card__action" aria-hidden="true">Увеличить</span>
                 </span>
                 <figcaption>Грамота НМИЦ ПН им. В. М. Бехтерева — 2</figcaption>
               </figure>
             </a>
           </li>
           <li>
-            <a class="document-card" href="assets/documents/diplom-olimpiada-full.jpg" data-document-preview="assets/documents/diplom-olimpiada-full.jpg" type="image/jpeg" target="_blank" rel="noopener" aria-label="Открыть увеличенный просмотр документа «Сертификат призёра IV Бехтеревской олимпиады»" draggable="false">
+            <a class="document-card" href="assets/documents/diplom-olimpiada-full.jpg" data-document-preview="assets/documents/diplom-olimpiada-full.jpg" data-document-width="1191" data-document-height="1684" type="image/jpeg" target="_blank" rel="noopener" aria-label="Открыть увеличенный просмотр документа «Сертификат призёра IV Бехтеревской олимпиады»" draggable="false">
               <figure class="document-card__figure">
                 <span class="document-card__frame">
                   <img class="document-card__image" src="assets/documents/diplom-olimpiada.jpg" alt="Скан сертификата призёра IV Бехтеревской олимпиады Ильи Ченского" loading="lazy" decoding="async" draggable="false">
-                  <span class="document-card__action" aria-hidden="true">Увеличить</span>
                 </span>
                 <figcaption>Сертификат призёра IV Бехтеревской олимпиады</figcaption>
               </figure>
@@ -525,24 +522,6 @@
     </svg>
     <span>Наверх</span>
   </button>
-
-  <dialog class="document-viewer" id="document-viewer" aria-labelledby="document-viewer-title" aria-describedby="document-viewer-hint">
-    <div class="document-viewer__panel">
-      <header class="document-viewer__head">
-        <h2 class="document-viewer__title" id="document-viewer-title">Документ</h2>
-        <div class="document-viewer__tools">
-          <button class="document-viewer__button" type="button" data-viewer-zoom-out aria-label="Уменьшить">−</button>
-          <button class="document-viewer__button document-viewer__button--reset" type="button" data-viewer-zoom-reset aria-label="Сбросить масштаб">100%</button>
-          <button class="document-viewer__button" type="button" data-viewer-zoom-in aria-label="Увеличить">+</button>
-          <button class="document-viewer__button document-viewer__button--close" type="button" data-viewer-close aria-label="Закрыть просмотр">×</button>
-        </div>
-      </header>
-      <div class="document-viewer__stage" data-viewer-stage>
-        <img class="document-viewer__image" data-viewer-image src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" draggable="false">
-      </div>
-      <p class="document-viewer__hint" id="document-viewer-hint">Масштаб — колесо мыши или + / −, перемещение — перетаскиванием</p>
-    </div>
-  </dialog>
 
   <aside class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
     <div class="cookie-banner__body">
