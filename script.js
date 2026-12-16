@@ -59,6 +59,7 @@
       { id: "about", link: header.querySelector('.site-nav a[href="#about"]') },
       { id: "directions", link: header.querySelector('.site-nav a[href="#directions"]') },
       { id: "education", link: header.querySelector('.site-nav a[href="#education"]') },
+      { id: "reviews", link: header.querySelector('.site-nav a[href="#reviews"]') },
       { id: "booking", link: header.querySelector('.site-header__actions a[href="#booking"]') },
     ]
       .map((item) => ({ ...item, target: document.getElementById(item.id) }))
