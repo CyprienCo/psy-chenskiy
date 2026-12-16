@@ -540,22 +540,27 @@
     window.ym =
       window.ym ||
       function queuedYm() {
-        (window.ym.q = window.ym.q || []).push(arguments);
+        (window.ym.a = window.ym.a || []).push(arguments);
       };
+    window.ym.l = 1 * new Date();
 
     const existing = document.querySelector('script[data-metrika="1"]');
     if (!existing) {
       const script = document.createElement("script");
       script.async = true;
       script.dataset.metrika = "1";
-      script.src = "https://mc.yandex.ru/metrika/tag.js";
+      script.src = `https://mc.yandex.ru/metrika/tag.js?id=${encodeURIComponent(metrikaId)}`;
       document.head.appendChild(script);
     }
 
     window.ym(metrikaId, "init", {
+      ssr: true,
       clickmap: true,
+      ecommerce: "dataLayer",
       trackLinks: true,
       accurateTrackBounce: true,
+      referrer: document.referrer,
+      url: location.href,
       webvisor: false,
     });
 
