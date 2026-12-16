@@ -1120,6 +1120,11 @@ button {
   line-height: 1.5;
 }
 
+.site-footer__credit {
+  margin-left: 1.2em;
+  white-space: nowrap;
+}
+
 /* Уведомление о cookies (появляется только при заданном ID Метрики) */
 .cookie-banner {
   position: fixed;
@@ -1181,7 +1186,6 @@ h4 {
 }
 
 .site-header {
-  border-top: 4px solid var(--terracotta-600);
   border-bottom: 3px double var(--ink-900);
 }
 
@@ -1415,8 +1419,9 @@ h4 {
     column-count: 2;
     column-gap: clamp(24px, 2.8vw, 36px);
     column-rule: 1px solid var(--line);
-    text-align: justify;
-    hyphens: auto;
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
   }
 
   .profile__principles {
@@ -1906,66 +1911,6 @@ html.is-gallery-open .cookie-banner {
 
 .pswp :focus-visible {
   outline-color: var(--milk-50);
-}
-
-/* Логотип в шапке */
-.site-header .brand {
-  gap: 12px;
-}
-
-.site-header .brand__logo {
-  width: 46px;
-  height: 46px;
-}
-
-.site-header .brand__name {
-  gap: 7px;
-  font-size: 21px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-.site-header .brand__name small {
-  display: inline-block;
-  align-self: flex-start;
-  padding: 4px 7px 3px;
-  background: var(--ink-900);
-  color: var(--milk-50);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.13em;
-  transition:
-    background-color 180ms var(--ease-out),
-    color 180ms var(--ease-out);
-}
-
-.site-header .brand:hover .brand__name small {
-  background: var(--terracotta-600);
-}
-
-@media (max-width: 680px) {
-  .site-header .brand {
-    gap: 10px;
-  }
-
-  .site-header .brand__logo {
-    width: 34px;
-    height: 34px;
-  }
-
-  .site-header .brand__name {
-    gap: 5px;
-    font-size: 15px;
-  }
-
-  .site-header .brand__name small {
-    padding: 3px 5px 2px;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
