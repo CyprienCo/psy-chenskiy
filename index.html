@@ -146,7 +146,7 @@
       <div class="container hero__grid">
         <div class="hero__content">
           <h1 class="hero__title" id="hero-title"><span>Илья Ченский</span> <span class="hero__title-role">Врач-психиатр</span></h1>
-          <p class="hero__text">Помогаю справиться с проблемами психики. В работе опираюсь на современные, научно обоснованные методы лечения.</p>
+          <p class="hero__text">Помогаю справиться с проблемами в области психики. В работе опираюсь на современные, научно обоснованные методы лечения.</p>
 
           <div class="hero__actions">
             <a class="btn btn--primary btn--large" href="https://app.medesk.ru/patient/?e=6202242111d6fb0fe87743c7&amp;a=anonymous&amp;page=doctor-show&amp;profileId=6ac7998233808e378aeebc01" target="_blank" rel="noopener" data-goal="medesk_click" data-goal-detail="hero">
@@ -801,7 +801,10 @@
       <div class="container">
         <div class="booking__head">
           <h2 class="section-title" id="booking-title">Запись на приём</h2>
-          <p class="section-head__text">Выберите удобный формат — откроется форма записи.</p>
+          <div class="section-head__text booking__intro">
+            <p>Веду приём на базе клиники <a href="https://prosvet.clinic/" target="_blank" rel="noopener">Пси Просвет</a> по адресам: Москва, Варшавское шоссе, 12 (филиал Пси Просвет) и Москва, Болотниковская улица, 5к2 (филиал НМБ).</p>
+            <p>Телефон для записи: <a href="tel:+74951086169">+7 (495) 108-61-69</a></p>
+          </div>
         </div>
 
         <div class="booking__cards">
@@ -894,19 +897,6 @@
           <p class="site-footer__title">Контакты</p>
           <ul class="site-footer__list">
             <li class="site-footer__contact">
-              <a href="tel:+74951086169">+7 (495) 108-61-69</a>
-              <button class="copy-button" type="button" data-copy="+7 (495) 108-61-69" data-copy-label="Телефон скопирован" aria-label="Скопировать телефон" title="Скопировать телефон">
-                <svg class="icon icon--copy" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <rect x="5.5" y="5.5" width="7" height="8" stroke="currentColor" stroke-width="1.2"/>
-                  <path d="M3.5 10.5V2.5h7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <svg class="icon icon--check" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3.5 8.5 6.5 11.5 12.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="copy-button__tip" aria-hidden="true">Скопировано</span>
-              </button>
-            </li>
-            <li class="site-footer__contact">
               <a href="mailto:psy@chenskiy-ilya.ru">psy@chenskiy-ilya.ru</a>
               <button class="copy-button" type="button" data-copy="psy@chenskiy-ilya.ru" data-copy-label="Почта скопирована" aria-label="Скопировать почту" title="Скопировать почту">
                 <svg class="icon icon--copy" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -919,8 +909,10 @@
                 <span class="copy-button__tip" aria-hidden="true">Скопировано</span>
               </button>
             </li>
-            <li>Болотниковская ул., 5, корп. 2<br>Москва</li>
           </ul>
+          <a class="site-footer__clinic" href="https://prosvet.clinic/" target="_blank" rel="noopener">
+            <img src="assets/images/psiprosvet-logo.png" width="754" height="142" alt="Пси Просвет" loading="lazy" decoding="async">
+          </a>
         </div>
 
       </div>
