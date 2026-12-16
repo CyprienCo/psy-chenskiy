@@ -219,6 +219,12 @@
       if (!count) return;
 
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const touchOrNarrow = window.matchMedia(
+        "(hover: none), (pointer: coarse), (max-width: 900px)"
+      );
+      const autoplayMode = carousel.dataset.carouselAutoplay || "auto";
+      const autoplayDelay =
+        Number.parseInt(carousel.dataset.carouselInterval, 10) || 4200;
       let position = count;
       let animating = false;
       let settleTimer = 0;
@@ -229,9 +235,17 @@
       let dragStartY = 0;
       let dragStartTranslate = 0;
       let dragTranslate = 0;
+      let dragStep = 0;
+      let dragStartIndex = 0;
+      let dragLastX = 0;
+      let dragLastTime = 0;
+      let dragVelocity = 0;
       let hoverPaused = false;
       let focusPaused = false;
-      let userPaused = reducedMotion.matches;
+      let userPaused =
+        reducedMotion.matches ||
+        autoplayMode === "manual" ||
+        (autoplayMode === "manual-touch" && touchOrNarrow.matches);
 
       function cloneItem(item) {
         const clone = item.cloneNode(true);
@@ -346,6 +360,16 @@
 
       function onPointerDown(event) {
         if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (event.pointerType === "touch" && !event.isPrimary) return;
+
+        if (
+          autoplayMode === "manual-touch" &&
+          event.pointerType === "touch" &&
+          !userPaused
+        ) {
+          userPaused = true;
+          updateAutoplayButton();
+        }
 
         pointerActive = true;
         suppressClick = false;
@@ -353,6 +377,13 @@
         dragStartY = event.clientY;
         dragStartTranslate = readTranslate();
         dragTranslate = dragStartTranslate;
+        dragStep = getStep();
+        dragStartIndex = dragStep > 0
+          ? Math.max(0, Math.min(getMaxPosition(), Math.round(-dragStartTranslate / dragStep)))
+          : position;
+        dragLastX = event.clientX;
+        dragLastTime = event.timeStamp;
+        dragVelocity = 0;
       }
 
       function onPointerMove(event) {
@@ -372,7 +403,13 @@
           viewport.setPointerCapture?.(event.pointerId);
         }
 
-        const step = getStep();
+        if (dragging && event.timeStamp > dragLastTime) {
+          dragVelocity = (event.clientX - dragLastX) / (event.timeStamp - dragLastTime);
+          dragLastX = event.clientX;
+          dragLastTime = event.timeStamp;
+        }
+
+        const step = dragStep || getStep();
         const min = -getMaxPosition() * step;
         const max = 0;
         dragTranslate = Math.max(
@@ -382,7 +419,7 @@
         track.style.transform = `translate3d(${dragTranslate}px, 0, 0)`;
       }
 
-      function endDrag() {
+      function endDrag(event) {
         if (!pointerActive) return;
         pointerActive = false;
 
@@ -391,13 +428,23 @@
         dragging = false;
         carousel.classList.remove("is-dragging");
 
-        const step = getStep();
+        const step = dragStep || getStep();
         if (!step) return;
 
-        const target = Math.max(
-          0,
-          Math.min(getMaxPosition(), Math.round(-dragTranslate / step))
-        );
+        let target = dragStartIndex;
+        if (event.type !== "pointercancel") {
+          const moved = (dragStartTranslate - dragTranslate) / step;
+          const distance = Math.abs(dragTranslate - dragStartTranslate);
+          const flick = Math.abs(dragVelocity) > 0.35 && distance > 16;
+          target = dragStartIndex + Math.round(moved);
+
+          if ((Math.abs(moved) >= 0.18 || flick) && target === dragStartIndex) {
+            const direction = moved !== 0 ? Math.sign(moved) : -Math.sign(dragVelocity);
+            if (direction !== 0) target = dragStartIndex + direction;
+          }
+        }
+
+        target = Math.max(0, Math.min(getMaxPosition(), target));
         const targetTranslate = -target * step;
 
         if (Math.abs(targetTranslate - dragTranslate) < 1) {
@@ -498,7 +545,7 @@
           return;
         }
         moveBy(1);
-      }, 4200);
+      }, autoplayDelay);
     });
   }
 
